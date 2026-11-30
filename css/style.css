@@ -1,0 +1,364 @@
+/* =========================================================
+   David · Red Edition — Taste My Personality
+   Palette: White #FFFFFF · Red #E4002B · Black #111111 · Grey #EDEDED
+   ========================================================= */
+
+@font-face {
+    font-family: "Anton";
+    src: url(../fonts/anton.woff) format("woff");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Sans";
+    src: url(../fonts/dmsans.woff) format("woff");
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+:root {
+    --white: #FFFFFF;
+    --red: #E4002B;
+    --black: #111111;
+    --grey: #EDEDED;
+
+    --can: clamp(190px, 19vw, 270px);
+    --mx: 0;
+    --my: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "DM Sans", system-ui, sans-serif;
+    color: var(--black);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =================== HERO =================== */
+
+.hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 640px;
+    overflow: hidden;
+}
+
+header {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    translate: -50% 0;
+    width: min(1200px, 90vw);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    z-index: 1;
+}
+
+.tag {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.tag span {
+    color: var(--red);
+    margin-left: 8px;
+}
+
+header h1 {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(64px, 13vw, 200px);
+    line-height: 0.85;
+    text-transform: uppercase;
+    margin-top: 0;
+    translate: calc(var(--mx) * -8px) calc(var(--my) * -5px);
+    transition: translate 0.3s ease-out;
+}
+
+header h1 span {
+    display: block;
+    color: var(--red);
+}
+
+.author {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: clamp(160px, 16vw, 220px);
+}
+
+.author h2 {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(32px, 3.4vw, 50px);
+    line-height: 1;
+    letter-spacing: 0.04em;
+}
+
+.author div {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--grey);
+}
+
+.author div p:first-child {
+    color: #666;
+}
+
+.author div p:nth-child(2) {
+    font-weight: 600;
+}
+
+/* =================== SCENE =================== */
+
+.banner {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.wave {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    bottom: 16vh;
+    height: 22vh;
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    translate: calc(var(--mx) * 12px) 0;
+    transition: translate 0.3s ease-out;
+}
+
+.wave path {
+    stroke-dasharray: 2400;
+    stroke-dashoffset: 2400;
+    animation: draw 2.4s 0.3s cubic-bezier(.6, 0, .2, 1) forwards;
+}
+
+.bubbles span {
+    position: absolute;
+    left: var(--x);
+    bottom: 12vh;
+    width: var(--s);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid var(--red);
+    opacity: 0;
+    animation: rise var(--t) var(--d) ease-in infinite;
+    translate: calc(var(--mx) * 20px) 0;
+}
+
+.bubbles span:nth-child(3n) {
+    background: var(--red);
+    border: 0;
+}
+
+/* ---------- THE CAN ---------- */
+
+.product {
+    position: absolute;
+    left: 50%;
+    bottom: 12vh;
+    z-index: 3;
+    width: var(--can);
+    aspect-ratio: 1 / 2;
+    translate: -50% 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+    transition: bottom 0.7s cubic-bezier(.2, .8, .2, 1);
+}
+
+.product:active {
+    cursor: grabbing;
+}
+
+.product:focus-visible {
+    outline: 2px dashed var(--red);
+    outline-offset: 12px;
+    border-radius: 20px;
+}
+
+.soda {
+    position: absolute;
+    inset: 0;
+    display: block;
+    --x: 0px;
+    background:
+        url(../images/can-label.jpg) var(--x) 52% / auto 85% repeat-x,
+        url(../images/can-mockup.png) 0 0 / 100% 100% no-repeat;
+    background-blend-mode: multiply;
+    -webkit-mask: url(../images/can-mockup.png) 0 0 / 100% 100% no-repeat;
+    mask: url(../images/can-mockup.png) 0 0 / 100% 100% no-repeat;
+    animation: levitate 4s ease-in-out infinite;
+}
+
+/* cylinder light and shade */
+.soda::before,
+.soda::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.soda::before {
+    background: linear-gradient(90deg,
+            #0007 0%, #0000 15%,
+            #ffffff2e 25%, #ffffff0c 32%, #0000 40%,
+            #0000 68%, #ffffff18 79%, #0000 86%,
+            #0008 100%);
+}
+
+.soda::after {
+    background: url(../images/can-mockup.png) 0 0 / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0.08;
+}
+
+.shadow {
+    position: absolute;
+    left: 50%;
+    bottom: calc(12vh - 26px);
+    z-index: 2;
+    width: calc(var(--can) * 0.8);
+    height: 26px;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(#0004, transparent 70%);
+    animation: shadow 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.product:hover {
+    bottom: calc(12vh + 40px);
+}
+
+.banner:has(.product:hover) .shadow {
+    opacity: 0.5;
+}
+
+.hint {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    translate: -50% 0;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #666;
+    white-space: nowrap;
+}
+
+/* =================== FOOTER =================== */
+
+footer {
+    width: min(1200px, 90vw);
+    margin: 0 auto;
+    padding: 24px 0 36px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid var(--grey);
+    font-size: 13px;
+    color: #666;
+}
+
+/* =================== ANIMATIONS =================== */
+
+@keyframes levitate {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50% { transform: translateY(-18px) rotate(1.5deg); }
+}
+
+@keyframes shadow {
+    0%, 100% { scale: 1; }
+    50% { scale: 0.8; }
+}
+
+@keyframes rise {
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: 0.9; }
+    100% { transform: translateY(-60vh); opacity: 0; }
+}
+
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* =================== RESPONSIVE =================== */
+
+@media (max-width: 1023px) {
+    :root {
+        --can: clamp(180px, 28vw, 250px);
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --can: clamp(160px, 46vw, 220px);
+    }
+
+    header {
+        top: 32px;
+    }
+
+    header h1 {
+        font-size: 22vw;
+    }
+
+    .author {
+        width: auto;
+    }
+
+    .author div {
+        display: none;
+    }
+
+    .author h2 {
+        font-size: 28px;
+    }
+
+    .tag {
+        font-size: 11px;
+    }
+
+    .bubbles span {
+        left: calc(50% + (var(--x) - 50%) * 2);
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
