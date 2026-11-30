@@ -2,7 +2,7 @@
 
 ![Náhled stránky](screenshot.jpg)
 
-**Živá stránka:** https://UZIVATEL.github.io/taste-my-personality/
+**Živá stránka:** (https://kyseladavid47-lang.github.io/taste-my-personality/)
 
 Minimalistická produktová stránka limitované edice plechovky. Školní projekt.
 
